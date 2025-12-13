@@ -1,7 +1,7 @@
 """solution for day 4 of AoC25 https://adventofcode.com/2025/day/4"""
 
 def read_file(fname):
-    """reads file and saves content in list, deviding by comma 
+    """reads file and saves content in list of lists of chars
 
     Args:
         fname (string): File Name

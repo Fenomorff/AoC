@@ -1,4 +1,4 @@
-"""solution for 2st part day 2 of AoC25 https://adventofcode.com/2025/day/2"""
+"""solution for day 2 of AoC25 https://adventofcode.com/2025/day/2"""
 
 def read_file(fname):
     """reads file and saves content in list, deviding by comma 
@@ -72,7 +72,7 @@ def part_2(ids_list):
 
 
 def main():
-    """reads file and prints 4 answers and tests for each day"""    
+    """reads file and prints 4 answers and tests"""    
     puzzle_input = read_file('input.txt')
     testfile = read_file('test.txt')
     print(f'Part 1 Test Answer: {part_1(testfile)}')

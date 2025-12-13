@@ -1,84 +1,84 @@
-"""solution for day 2 of AoC25 https://adventofcode.com/2025/day/2"""
+"""solution for day 1 of AoC25 https://adventofcode.com/2025/day/2"""
 
 def read_file(fname):
-    """reads file and saves content in list, deviding by comma 
+    """Reading file, returning list of rotations
 
     Args:
-        fname (_type_): File Name
+        fname (str): file name
 
     Returns:
-       list: list of inputs from file
+        list: list of rotations
     """
-    with open(fname, "r", encoding='utf-8') as f:
-        memory = f.read()
-        memory = memory.split(',')
+    with open(fname, "r", encoding="utf-8") as f:
+        memory = []
+        for line in f:
+            memory.append(line.strip())
         return memory
 
 
-def part_1(ids_list):
-    """part 1 solution
+def part_1(rotations):
+    """create counter and position (50). takes rotation,
+      separates directions and distance, adds/substracts distance
+      from position %100. Counter += 1 if position = 0. Return couner
+
 
     Args:
-        ids_list (list): id's from input file
+        rotations (list): list of rotations
 
     Returns:
-        int: answer
+        int: answer for part 1
     """
+    position = 50
     count = 0
-    for id_range in ids_list:
-        first_last_id = id_range.split('-')
-        fisrt_id, last_id = int(first_last_id[0]), int(first_last_id[1])
-        for i in range(fisrt_id,last_id + 1):
-            i = str(i)
-            middle = len(i)//2
-            first_half, second_half = i[:middle], i[middle:]
-            if first_half == second_half:
-                count += int(i)
+    for rotation in rotations:
+        direction = rotation[0]
+        distance = int(rotation[1:])
+        if direction == "L":
+            position -= distance
+        elif direction == "R":
+            position += distance
+        if position % 100 == 0 or position == 0:
+            count += 1
     return count
 
 
-def part_2(ids_list):
-    """part 2 solution
+def part_2(rotations):
+    """create counter and position (50) vars. takes rotation, separates
+      directions and distance, looping rotation +/- 1 with check if its zero. 
 
     Args:
-        ids_list (list): id's from input file
+        rotations (list): list of rotations
 
     Returns:
-        int: answer
+        int: answer 
     """
+    position = 50
     count = 0
-    for id_range in ids_list:
-        first_last_id = id_range.split('-')
-        fisrt_id, last_id = int(first_last_id[0]), int(first_last_id[1])
-        for i in range(fisrt_id,last_id + 1):
-            i = str(i)
-            if i[0] == '0':
-                continue
-            for j in range(1, len(i)//2 + 1):
-                cursor = 0
-                while cursor < len(i) - j:
-                    first_half  = i[cursor: cursor + j]
-                    second_half = i[cursor + j:cursor + j * 2]
-                    if first_half == second_half:
-                        cursor += j
-                        isinvalid = True
-                        continue
-                    isinvalid = False
-                    break
-                if isinvalid:
-                    count += int(i)
-                    break
+    for rotation in rotations:
+        distance = int(rotation[1:])
+        if rotation[0] == "L":
+            for _ in range(distance):
+                position = (position % 100) - 1
+                if position == 0:
+                    count += 1
+        else:
+            for _ in range(distance):
+                position = position % 100 + 1
+                if position == 100:
+                    count += 1
     return count
 
 
 def main():
-    """reads file and prints 4 answers and tests for each day"""    
-    ids = read_file('AdventOfCode25/Day_2/input.txt')
-    testfile = read_file('AdventOfCode25/Day_2/test.txt')
+    """Stores value from two files(puzzle and test), than calls functions for
+      part 1 & 2 for each value
+    """
+    testfile = read_file('test.txt')
+    puzzle_input = read_file('input.txt')
     print(f'Part 1 Test Answer: {part_1(testfile)}')
-    print(f'Part 1 Answer: {part_1(ids)}')
+    print(f'Part 1 Answer: {part_1(puzzle_input)}')
     print(f'Part 2 Test Answer: {part_2(testfile)}')
-    print(f'Part 2 Answer: {part_2(ids)}')
+    print(f'Part 2 Answer: {part_2(puzzle_input)}')
 
 
 if __name__ == '__main__':
