@@ -39,7 +39,7 @@ def part_1(ranges, ingredients):
 
 
 
-def part_2(ranges, ingredients):
+def part_2(ranges):
     
     result = []
     right = sorted(ranges)
